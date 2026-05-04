@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TurnoPro | Gestión de Turnos Premium</title>
+    <meta name="description" content="Agenda tu turno de forma rápida y sencilla con nuestra plataforma premium.">
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Supabase Client -->
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="app-container">
+        <header class="app-header">
+            <div class="logo">
+                <i data-lucide="calendar-check"></i>
+                <span>Turno<span>Pro</span></span>
+            </div>
+            <h1>Reserva tu Turno</h1>
+            <p>Selecciona una fecha y hora disponible para tu cita.</p>
+        </header>
+
+        <section class="booking-card glass">
+            <!-- Step 1: Calendar -->
+            <div id="step-1" class="step active">
+                <div class="calendar-header">
+                    <button id="prev-month" class="icon-btn"><i data-lucide="chevron-left"></i></button>
+                    <h2 id="current-month">Mayo 2026</h2>
+                    <button id="next-month" class="icon-btn"><i data-lucide="chevron-right"></i></button>
+                </div>
+                <div class="calendar-grid">
+                    <div class="day-name">Dom</div>
+                    <div class="day-name">Lun</div>
+                    <div class="day-name">Mar</div>
+                    <div class="day-name">Mié</div>
+                    <div class="day-name">Jue</div>
+                    <div class="day-name">Vie</div>
+                    <div class="day-name">Sáb</div>
+                    <!-- Days will be injected here -->
+                    <div id="calendar-days" class="days-container"></div>
+                </div>
+            </div>
+
+            <!-- Step 2: Time Slots -->
+            <div id="step-2" class="step">
+                <button class="back-btn" id="back-to-cal"><i data-lucide="arrow-left"></i> Volver al calendario</button>
+                <h3>Horarios para el <span id="selected-date-display">--/--</span></h3>
+                <div class="slots-grid" id="slots-container">
+                    <!-- Slots will be injected here -->
+                </div>
+            </div>
+
+            <!-- Step 3: User Details -->
+            <div id="step-3" class="step">
+                <button class="back-btn" id="back-to-slots"><i data-lucide="arrow-left"></i> Volver a horarios</button>
+                <h3>Confirmar Reserva</h3>
+                <form id="booking-form">
+                    <div class="form-group">
+                        <label for="user-name">Nombre Completo</label>
+                        <input type="text" id="user-name" placeholder="Ej: Juan Pérez" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="user-phone">Teléfono / WhatsApp</label>
+                        <input type="tel" id="user-phone" placeholder="Ej: +54 385 5816238" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="service-type">Servicio</label>
+                        <select id="service-type">
+                            <option value="consulta">Consulta General</option>
+                            <option value="tratamiento">Tratamiento Especializado</option>
+                            <option value="seguimiento">Seguimiento</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary" id="confirm-booking">
+                        Confirmar y Enviar WhatsApp <i data-lucide="send"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Success Modal -->
+        <div id="success-modal" class="modal-overlay">
+            <div class="modal-content glass">
+                <i data-lucide="check-circle" class="success-icon"></i>
+                <h2>¡Turno Agendado!</h2>
+                <p>Tu reserva se ha guardado correctamente. Estamos redirigiéndote a WhatsApp para enviarte el comprobante.</p>
+                <button class="btn-primary" id="close-modal">Cerrar</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
